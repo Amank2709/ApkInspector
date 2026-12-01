@@ -43,7 +43,15 @@
     <string name="search_classes">Search classes and packages</string>
     <string name="search_files">Search by name or path</string>
     <string name="searching_files">Searching…</string>
-    <string name="file_search_count">%1$s matches below /%2$s</string>
+    <plurals name="file_search_count">
+        <item quantity="one">%1$s match below /%2$s</item>
+        <item quantity="other">%1$s matches below /%2$s</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
+    </plurals>
+    <string name="directory_summary">%1$s · %2$s</string>
     <string name="search_in_code">Find in file</string>
     <string name="filter_synthetic_hidden">Synthetic hidden</string>
     <string name="filter_synthetic_shown">Synthetic shown</string>

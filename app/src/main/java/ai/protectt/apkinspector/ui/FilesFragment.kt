@@ -126,8 +126,12 @@ class FilesFragment : Fragment() {
         if (needle.isEmpty()) {
             val folders = node.children.count { it.isDirectory }
             adapter.submit(node.children)
-            b.txtSummary.text = "$folders folders · ${node.children.size - folders} files · " +
-                    Formatters.bytes(node.totalSize)
+            val files = node.children.size - folders
+            val folderCount = resources.getQuantityString(R.plurals.folder_count, folders, folders)
+            val fileSummary = resources.getQuantityString(
+                R.plurals.folder_summary, files, files, Formatters.bytes(node.totalSize)
+            )
+            b.txtSummary.text = getString(R.string.directory_summary, folderCount, fileSummary)
             return
         }
         adapter.submit(emptyList())
@@ -143,7 +147,9 @@ class FilesFragment : Fragment() {
             }
             adapter.submit(matches.take(RESULT_LIMIT), showPaths = true)
             val count = if (matches.size > RESULT_LIMIT) "$RESULT_LIMIT+" else matches.size.toString()
-            b.txtSummary.text = getString(R.string.file_search_count, count, node.path)
+            b.txtSummary.text = resources.getQuantityString(
+                R.plurals.file_search_count, matches.size, count, node.path
+            )
         }
     }
 
