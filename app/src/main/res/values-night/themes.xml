@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.ApkInspector" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/violet_80</item>
+        <item name="colorOnPrimary">@color/violet_10</item>
+        <item name="colorPrimaryContainer">@color/violet_30</item>
+        <item name="colorOnPrimaryContainer">@color/violet_90</item>
+        <item name="colorPrimaryInverse">@color/violet_40</item>
+
+        <item name="colorSecondary">@color/teal_80</item>
+        <item name="colorOnSecondary">@color/teal_20</item>
+        <item name="colorSecondaryContainer">@color/teal_30</item>
+        <item name="colorOnSecondaryContainer">@color/teal_90</item>
+
+        <item name="colorTertiary">@color/violet_60</item>
+        <item name="colorOnTertiary">@color/violet_10</item>
+
+        <item name="android:colorBackground">@color/d_surface</item>
+        <item name="colorSurface">@color/d_surface</item>
+        <item name="colorSurfaceVariant">@color/d_surface_container</item>
+        <item name="colorSurfaceContainer">@color/d_surface_container</item>
+        <item name="colorSurfaceContainerLow">@color/d_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/d_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/d_surface_container_high</item>
+        <item name="colorOnSurface">@color/d_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/d_on_surface_variant</item>
+        <item name="colorOutline">@color/d_outline</item>
+        <item name="colorOutlineVariant">@color/d_outline_variant</item>
+        <item name="colorError">@color/danger</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/d_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+
+        <item name="materialCardViewStyle">@style/Widget.Apk.Card</item>
+        <item name="toolbarStyle">@style/Widget.Apk.Toolbar</item>
+        <item name="tabStyle">@style/Widget.Apk.Tabs</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Apk.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Apk.BottomSheet</item>
+
+        <item name="codeBg">@color/code_bg_dark</item>
+        <item name="codeFg">@color/code_fg_dark</item>
+        <item name="codeDirective">@color/code_directive_dark</item>
+        <item name="codeOpcode">@color/code_opcode_dark</item>
+        <item name="codeString">@color/code_string_dark</item>
+        <item name="codeRegister">@color/code_register_dark</item>
+        <item name="codeComment">@color/code_comment_dark</item>
+        <item name="codeType">@color/code_type_dark</item>
+        <item name="codeLabel">@color/code_label_dark</item>
+        <item name="codeNumber">@color/code_number_dark</item>
+        <item name="codeGutter">@color/code_gutter_dark</item>
+        <item name="codeGutterBg">@color/code_gutter_bg_dark</item>
+        <item name="codeCurrentLine">@color/code_current_line_dark</item>
+    </style>
+</resources>

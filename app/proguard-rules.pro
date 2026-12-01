@@ -1,0 +1,4 @@
+-dontwarn org.jf.**
+-dontwarn com.google.common.**
+-dontwarn javax.annotation.**
+-keep class org.jf.** { *; }

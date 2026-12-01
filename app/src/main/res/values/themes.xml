@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.ApkInspector" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/violet_40</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/violet_90</item>
+        <item name="colorOnPrimaryContainer">@color/violet_10</item>
+        <item name="colorPrimaryInverse">@color/violet_80</item>
+
+        <item name="colorSecondary">@color/teal_40</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">@color/teal_90</item>
+        <item name="colorOnSecondaryContainer">@color/teal_20</item>
+
+        <item name="colorTertiary">@color/violet_50</item>
+        <item name="colorOnTertiary">#FFFFFF</item>
+
+        <item name="android:colorBackground">@color/l_surface</item>
+        <item name="colorSurface">@color/l_surface</item>
+        <item name="colorSurfaceVariant">@color/l_surface_container</item>
+        <item name="colorSurfaceContainer">@color/l_surface_container</item>
+        <item name="colorSurfaceContainerLow">@color/l_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/l_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/l_surface_container_high</item>
+        <item name="colorOnSurface">@color/l_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/l_on_surface_variant</item>
+        <item name="colorOutline">@color/l_outline</item>
+        <item name="colorOutlineVariant">@color/l_outline_variant</item>
+        <item name="colorError">@color/danger</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/l_surface</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <item name="materialCardViewStyle">@style/Widget.Apk.Card</item>
+        <item name="toolbarStyle">@style/Widget.Apk.Toolbar</item>
+        <item name="tabStyle">@style/Widget.Apk.Tabs</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Apk.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Apk.BottomSheet</item>
+
+        <item name="codeBg">@color/code_bg_light</item>
+        <item name="codeFg">@color/code_fg_light</item>
+        <item name="codeDirective">@color/code_directive_light</item>
+        <item name="codeOpcode">@color/code_opcode_light</item>
+        <item name="codeString">@color/code_string_light</item>
+        <item name="codeRegister">@color/code_register_light</item>
+        <item name="codeComment">@color/code_comment_light</item>
+        <item name="codeType">@color/code_type_light</item>
+        <item name="codeLabel">@color/code_label_light</item>
+        <item name="codeNumber">@color/code_number_light</item>
+        <item name="codeGutter">@color/code_gutter_light</item>
+        <item name="codeGutterBg">@color/code_gutter_bg_light</item>
+        <item name="codeCurrentLine">@color/code_current_line_light</item>
+    </style>
+
+    <style name="Theme.ApkInspector" parent="Base.Theme.ApkInspector" />
+
+    <!-- Cold start window: icon on the brand background, then straight into the app. -->
+    <style name="Theme.ApkInspector.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/violet_20</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.ApkInspector</item>
+    </style>
+
+    <style name="ThemeOverlay.Apk.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Apk.Dialog</item>
+    </style>
+
+    <style name="ShapeAppearance.Apk.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">26dp</item>
+    </style>
+
+    <style name="ThemeOverlay.Apk.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Apk.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Apk.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Apk.BottomSheet</item>
+        <item name="backgroundTint">?attr/colorSurface</item>
+    </style>
+
+    <style name="ShapeAppearance.Apk.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <!-- ==================== components ==================== -->
+
+    <style name="Widget.Apk.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">22dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="rippleColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.Apk.Card.Outlined" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">22dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+    </style>
+
+    <style name="Widget.Apk.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.Apk.Toolbar</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.Apk.ToolbarSub</item>
+        <item name="titleTextColor">?attr/colorOnSurface</item>
+        <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.Apk.Toolbar" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="TextAppearance.Apk.ToolbarSub" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="Widget.Apk.Tabs" parent="Widget.Material3.TabLayout">
+        <item name="tabMode">scrollable</item>
+        <item name="tabGravity">start</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabIndicatorHeight">3dp</item>
+        <item name="tabIndicatorColor">?attr/colorPrimary</item>
+        <item name="tabTextAppearance">@style/TextAppearance.Apk.Tab</item>
+        <item name="tabPaddingStart">14dp</item>
+        <item name="tabPaddingEnd">14dp</item>
+        <item name="tabRippleColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.Apk.Tab" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.Apk.Section" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="TextAppearance.Apk.Mono" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/jetbrains_mono</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Widget.Apk.Chip" parent="Widget.Material3.Chip.Suggestion">
+        <item name="chipMinHeight">30dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.LabelMedium</item>
+        <item name="chipCornerRadius">15dp</item>
+    </style>
+
+    <style name="Widget.Apk.Button" parent="Widget.Material3.Button">
+        <item name="android:paddingVertical">16dp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="Widget.Apk.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:paddingVertical">16dp</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

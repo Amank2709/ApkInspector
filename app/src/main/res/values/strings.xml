@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">APK Inspector</string>
+
+    <!-- Landing -->
+    <string name="hero_title">Look inside\nany APK</string>
+    <string name="tagline">Unpack it, walk the package tree, and read every class as Java or smali. All on device, nothing uploaded.</string>
+    <string name="badge_offline">100% offline</string>
+    <string name="pick_apk">Open an APK</string>
+    <string name="installed_apps">Installed apps</string>
+    <string name="apps_user">User</string>
+    <string name="apps_system">System</string>
+    <string name="apps_all">All</string>
+    <string name="apps_tab">%1$s  %2$d</string>
+    <string name="apps_system_marker">system app</string>
+    <string name="apps_updated_system_marker">updated system app</string>
+    <string name="apps_summary">%1$d shown  ·  %2$d user  ·  %3$d system</string>
+    <string name="apps_none">No apps in this list</string>
+    <string name="feature_java_title">Java</string>
+    <string name="feature_java_body">Readable source, rebuilt on device</string>
+    <string name="feature_smali_title">Smali</string>
+    <string name="feature_smali_body">The exact bytecode, disassembled</string>
+    <string name="recent">Recent</string>
+    <string name="recent_empty">Nothing yet. Open an APK and it will show up here.</string>
+    <string name="clear_recents">Clear</string>
+
+    <!-- Overview -->
+    <string name="title_overview">APK</string>
+    <string name="stat_classes">classes</string>
+    <string name="stat_dex">dex</string>
+    <string name="stat_files">files</string>
+    <string name="stat_size">size</string>
+
+    <string name="tab_code">Code</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_info">Info</string>
+    <string name="tab_dex">DEX</string>
+    <string name="tab_manifest">Manifest</string>
+    <string name="tab_permissions">Permissions</string>
+
+    <!-- Code browser -->
+    <string name="indexing">Indexing classes…</string>
+    <string name="search_classes">Search classes and packages</string>
+    <string name="search_files">Search files</string>
+    <string name="search_in_code">Find in file</string>
+    <string name="filter_synthetic_hidden">Synthetic hidden</string>
+    <string name="filter_synthetic_shown">Synthetic shown</string>
+    <string name="no_matches">No matches</string>
+    <string name="code_empty">This APK has no DEX code to browse.</string>
+
+    <!-- Class screen -->
+    <string name="tab_members">Members</string>
+    <string name="tab_java">Java</string>
+    <string name="tab_smali">Smali</string>
+    <string name="section_fields">Fields</string>
+    <string name="section_methods">Methods</string>
+    <string name="member_hint">Tap a member to jump to it in Java · long-press for smali</string>
+    <string name="decompiling">Decompiling…</string>
+    <string name="disassembling">Disassembling…</string>
+    <string name="java_disabled">The Java decompiler is turned off in Settings. Smali still works for every class.</string>
+    <string name="loading">Loading…</string>
+    <string name="extracting">Unpacking APK</string>
+
+    <!-- DEX tab -->
+    <string name="tap_dex_hint">Every DEX in this archive, with its real header counts.</string>
+    <string name="title_classes">Classes</string>
+    <string name="title_file">File</string>
+
+    <!-- Actions -->
+    <string name="action_search">Search</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_copy_name">Copy class name</string>
+    <string name="action_share">Share</string>
+    <string name="action_save">Save a copy</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_wrap">Word wrap</string>
+    <string name="action_line_numbers">Line numbers</string>
+    <string name="action_export_smali">Export all smali (.zip)</string>
+    <string name="action_sort_name">Sort by name</string>
+    <string name="action_sort_methods">Sort by method count</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_about">About</string>
+    <string name="action_close_apk">Close APK</string>
+    <string name="copied">Copied to clipboard</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_dynamic">Material You colours</string>
+    <string name="settings_dynamic_body">Follow the system wallpaper palette</string>
+    <string name="settings_code">Code viewer</string>
+    <string name="settings_font_size">Font size</string>
+    <string name="settings_wrap_body">Wrap long lines instead of scrolling sideways</string>
+    <string name="settings_lines_body">Show a line number gutter</string>
+    <string name="settings_engine">Engines</string>
+    <string name="settings_java">Java decompiler</string>
+    <string name="settings_java_body">Rebuild readable Java when a class is opened. Turn off to save memory on very large APKs.</string>
+    <string name="settings_synthetic">Hide synthetic members</string>
+    <string name="settings_synthetic_body">Skip compiler-generated lambdas and access helpers</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="font_small">Small</string>
+    <string name="font_medium">Medium</string>
+    <string name="font_large">Large</string>
+    <string name="restart_needed">Reopen the screen to see the change</string>
+
+    <!-- About -->
+    <string name="about_body">APK Inspector unpacks an APK, decodes its binary AndroidManifest.xml, indexes every DEX into a browsable package tree, and shows you each class as readable Java or as smali. Every step runs on the device — no server, no upload, no account.</string>
+    <string name="about_engines">Inside the app</string>
+    <string name="about_licenses">Open source licences</string>
+    <string name="about_licenses_body">Notices for the components this app links against</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy_body">No network permission is declared. Nothing you open is uploaded, logged or shared. Unpacked files live in the app cache and are replaced when you open another APK.</string>
+
+    <plurals name="folder_summary">
+        <item quantity="one">%1$d file · %2$s</item>
+        <item quantity="other">%1$d files · %2$s</item>
+    </plurals>
+
+    <plurals name="class_count">
+        <item quantity="one">%d class</item>
+        <item quantity="other">%d classes</item>
+    </plurals>
+</resources>

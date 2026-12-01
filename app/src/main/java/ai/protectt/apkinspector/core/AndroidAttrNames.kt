@@ -1,0 +1,83 @@
+package ai.protectt.apkinspector.core
+
+/**
+ * Framework attribute ids -> names. Only needed for APKs whose binary XML dropped the
+ * attribute-name strings (aapt2 --optimize / obfuscated resources); everything else is
+ * read straight out of the string pool.
+ */
+object AndroidAttrNames {
+
+    private val NAMES: Map<Int, String> = mapOf(
+        0x01010000 to "theme",
+        0x01010001 to "label",
+        0x01010002 to "icon",
+        0x01010003 to "name",
+        0x01010004 to "manageSpaceActivity",
+        0x01010005 to "allowClearUserData",
+        0x01010006 to "permission",
+        0x01010007 to "readPermission",
+        0x01010008 to "writePermission",
+        0x01010009 to "protectionLevel",
+        0x0101000a to "permissionGroup",
+        0x0101000b to "sharedUserId",
+        0x0101000c to "hasCode",
+        0x0101000d to "persistent",
+        0x0101000e to "enabled",
+        0x0101000f to "debuggable",
+        0x01010010 to "exported",
+        0x01010011 to "process",
+        0x01010012 to "taskAffinity",
+        0x01010013 to "multiprocess",
+        0x01010014 to "finishOnTaskLaunch",
+        0x01010015 to "clearTaskOnLaunch",
+        0x01010016 to "stateNotNeeded",
+        0x01010017 to "excludeFromRecents",
+        0x01010018 to "authorities",
+        0x01010019 to "syncable",
+        0x0101001a to "initOrder",
+        0x0101001b to "grantUriPermissions",
+        0x0101001c to "priority",
+        0x0101001d to "launchMode",
+        0x0101001e to "screenOrientation",
+        0x0101001f to "configChanges",
+        0x01010020 to "description",
+        0x01010021 to "targetPackage",
+        0x01010022 to "handleProfiling",
+        0x01010023 to "functionalTest",
+        0x01010024 to "value",
+        0x01010025 to "resource",
+        0x01010026 to "mimeType",
+        0x01010027 to "scheme",
+        0x01010028 to "host",
+        0x01010029 to "port",
+        0x0101002a to "path",
+        0x0101002b to "pathPrefix",
+        0x0101002c to "pathPattern",
+        0x0101002d to "action",
+        0x0101002e to "data",
+        0x0101002f to "targetClass",
+        0x01010270 to "versionCode",
+        0x01010271 to "versionName",
+        0x0101020c to "minSdkVersion",
+        0x01010572 to "targetSdkVersion",
+        0x0101026f to "installLocation",
+        0x010102b8 to "hardwareAccelerated",
+        0x0101031f to "required",
+        0x0101036b to "glEsVersion",
+        0x010103a1 to "supportsRtl",
+        0x0101048b to "extractNativeLibs",
+        0x01010604 to "usesCleartextTraffic",
+        0x010104ba to "roundIcon",
+        0x0101055e to "networkSecurityConfig",
+        0x0101057b to "appComponentFactory",
+        0x01010623 to "requestLegacyExternalStorage",
+        0x01010269 to "allowBackup",
+        0x010102d3 to "largeHeap",
+        0x01010285 to "windowSoftInputMode",
+        0x01010455 to "resizeableActivity",
+        0x0101026c to "backupAgent",
+        0x010104d6 to "directBootAware"
+    )
+
+    fun nameFor(id: Int): String? = NAMES[id]
+}

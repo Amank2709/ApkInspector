@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="codeBg" format="color" />
+    <attr name="codeFg" format="color" />
+    <attr name="codeDirective" format="color" />
+    <attr name="codeOpcode" format="color" />
+    <attr name="codeString" format="color" />
+    <attr name="codeRegister" format="color" />
+    <attr name="codeComment" format="color" />
+    <attr name="codeType" format="color" />
+    <attr name="codeLabel" format="color" />
+    <attr name="codeNumber" format="color" />
+    <attr name="codeGutter" format="color" />
+    <attr name="codeGutterBg" format="color" />
+    <attr name="codeCurrentLine" format="color" />
+</resources>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand ramp -->
+    <color name="violet_10">#1B0A63</color>
+    <color name="violet_20">#2B1780</color>
+    <color name="violet_30">#3B2B95</color>
+    <color name="violet_40">#5A46E0</color>
+    <color name="violet_50">#7360F0</color>
+    <color name="violet_60">#9382F6</color>
+    <color name="violet_80">#B7A8FF</color>
+    <color name="violet_90">#E6E0FF</color>
+    <color name="violet_95">#F3F0FF</color>
+
+    <color name="teal_20">#00352D</color>
+    <color name="teal_30">#00544A</color>
+    <color name="teal_40">#007C6A</color>
+    <color name="teal_60">#2FC0A8</color>
+    <color name="teal_80">#5DE0C7</color>
+    <color name="teal_90">#C4F6EC</color>
+
+    <!-- Light surfaces -->
+    <color name="l_surface">#FCFBFF</color>
+    <color name="l_surface_container">#F2F0FA</color>
+    <color name="l_surface_container_high">#EAE7F6</color>
+    <color name="l_on_surface">#14131B</color>
+    <color name="l_on_surface_variant">#565469</color>
+    <color name="l_outline">#C9C5D8</color>
+    <color name="l_outline_variant">#E4E1EF</color>
+
+    <!-- Dark surfaces -->
+    <color name="d_surface">#0C0B11</color>
+    <color name="d_surface_container">#17161F</color>
+    <color name="d_surface_container_high">#201E2B</color>
+    <color name="d_on_surface">#EBE8F7</color>
+    <color name="d_on_surface_variant">#A8A4BA</color>
+    <color name="d_outline">#4A4759</color>
+    <color name="d_outline_variant">#2B2938</color>
+
+    <color name="danger">#E5484D</color>
+    <color name="warning">#F0A020</color>
+    <color name="success">#2FA85A</color>
+
+    <!-- Entity accents, shared by both themes -->
+    <color name="type_folder">#5A46E0</color>
+    <color name="type_dex">#F0668A</color>
+    <color name="type_xml">#F0A020</color>
+    <color name="type_image">#3E9BFF</color>
+    <color name="type_native">#9382F6</color>
+    <color name="type_arsc">#00B39A</color>
+    <color name="type_cert">#C46BE0</color>
+    <color name="type_other">#8A8798</color>
+
+    <color name="kind_class">#3E9BFF</color>
+    <color name="kind_interface">#00B39A</color>
+    <color name="kind_enum">#F0A020</color>
+    <color name="kind_annotation">#C46BE0</color>
+    <color name="kind_abstract">#8A8798</color>
+    <color name="kind_method">#7360F0</color>
+    <color name="kind_field">#00A38A</color>
+
+    <!-- Code: light (GitHub-ish) -->
+    <color name="code_bg_light">#FFFFFF</color>
+    <color name="code_fg_light">#24292F</color>
+    <color name="code_directive_light">#8250DF</color>
+    <color name="code_opcode_light">#0550AE</color>
+    <color name="code_string_light">#0A7D46</color>
+    <color name="code_register_light">#BC4C00</color>
+    <color name="code_comment_light">#6E7781</color>
+    <color name="code_type_light">#067A80</color>
+    <color name="code_label_light">#CF222E</color>
+    <color name="code_number_light">#953800</color>
+    <color name="code_gutter_light">#B8B6C4</color>
+    <color name="code_gutter_bg_light">#F7F6FB</color>
+    <color name="code_current_line_light">#14000000</color>
+
+    <!-- Code: dark (One Dark-ish) -->
+    <color name="code_bg_dark">#0A0A0F</color>
+    <color name="code_fg_dark">#DCD9EA</color>
+    <color name="code_directive_dark">#C792EA</color>
+    <color name="code_opcode_dark">#82AAFF</color>
+    <color name="code_string_dark">#7DD88F</color>
+    <color name="code_register_dark">#FFB86C</color>
+    <color name="code_comment_dark">#5F5C70</color>
+    <color name="code_type_dark">#56D4DD</color>
+    <color name="code_label_dark">#FF7BAC</color>
+    <color name="code_number_dark">#FFCB6B</color>
+    <color name="code_gutter_dark">#3C3949</color>
+    <color name="code_gutter_bg_dark">#101018</color>
+    <color name="code_current_line_dark">#1AFFFFFF</color>
+
+    <color name="search_hit">#66F0A020</color>
+    <color name="search_hit_active">#99F0668A</color>
+</resources>
