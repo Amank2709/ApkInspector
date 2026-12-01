@@ -7,11 +7,6 @@ import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 
-/**
- * Every list in the app draws the same row: a coloured badge, one or two lines of text,
- * an optional trailing count and chevron. Binding it in one place is what keeps the
- * screens looking like one product.
- */
 fun ItemRowBinding.bindRow(
     title: String,
     subtitle: String? = null,

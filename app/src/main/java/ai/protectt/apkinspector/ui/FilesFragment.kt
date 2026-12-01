@@ -16,6 +16,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 
@@ -24,6 +30,7 @@ class FilesFragment : Fragment() {
     private var binding: FragmentFilesBinding? = null
     private lateinit var adapter: FilesAdapter
     private var current: ApkNode? = null
+    private var searchJob: Job? = null
     private var query: String = ""
 
     private val backCallback = object : OnBackPressedCallback(false) {
@@ -71,7 +78,6 @@ class FilesFragment : Fragment() {
             binding?.search?.edtSearch?.setText("")
             open(node)
         } else if (node.name.lowercase().endsWith(".dex")) {
-            // A DEX opens straight into its class list, which is the point of the app.
             val onDisk = ApkSession.extractedFile(node.path)
             if (onDisk == null) {
                 Toast.makeText(requireContext(), "That DEX was not unpacked", Toast.LENGTH_SHORT).show()
@@ -115,31 +121,34 @@ class FilesFragment : Fragment() {
     private fun render() {
         val b = binding ?: return
         val node = current ?: return
-        val items = if (query.isEmpty()) {
-            node.children
-        } else {
-            collectMatches(node, query)
-        }
-        adapter.submit(items)
-        b.txtSummary.text = if (query.isEmpty()) {
-            "${node.children.count { it.isDirectory }} folders · " +
-                    "${node.children.count { !it.isDirectory }} files · " +
+        searchJob?.cancel()
+        val needle = query
+        if (needle.isEmpty()) {
+            val folders = node.children.count { it.isDirectory }
+            adapter.submit(node.children)
+            b.txtSummary.text = "$folders folders · ${node.children.size - folders} files · " +
                     Formatters.bytes(node.totalSize)
-        } else {
-            "${items.size} matches below /${node.path}"
+            return
+        }
+        adapter.submit(emptyList())
+        b.txtSummary.setText(R.string.searching_files)
+        searchJob = viewLifecycleOwner.lifecycleScope.launch {
+            val matches = withContext(Dispatchers.Default) {
+                val byPath = '/' in needle
+                node.descendants().filter { child ->
+                    ensureActive()
+                    val value = if (byPath) child.path else child.name
+                    value.contains(needle, ignoreCase = true)
+                }.take(RESULT_LIMIT + 1).toList()
+            }
+            adapter.submit(matches.take(RESULT_LIMIT), showPaths = true)
+            val count = if (matches.size > RESULT_LIMIT) "$RESULT_LIMIT+" else matches.size.toString()
+            b.txtSummary.text = getString(R.string.file_search_count, count, node.path)
         }
     }
 
-    private fun collectMatches(node: ApkNode, needle: String): List<ApkNode> {
-        val out = ArrayList<ApkNode>()
-        fun walk(n: ApkNode) {
-            for (child in n.children) {
-                if (child.name.contains(needle, ignoreCase = true)) out.add(child)
-                if (child.isDirectory) walk(child)
-            }
-        }
-        walk(node)
-        return out.take(500)
+    private companion object {
+        const val RESULT_LIMIT = 500
     }
 
     private fun renderCrumbs() {

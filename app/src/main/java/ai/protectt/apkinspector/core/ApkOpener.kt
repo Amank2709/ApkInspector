@@ -41,18 +41,18 @@ object ApkOpener {
                 FileOutputStream(apk).use { out ->
                     val buf = ByteArray(256 * 1024)
                     var copied = 0L
+                    var lastPercent = 2
                     while (true) {
                         val read = input.read(buf)
                         if (read <= 0) break
                         out.write(buf, 0, read)
                         copied += read
                         if (total > 0) {
-                            onProgress(
-                                OpenProgress(
-                                    "Copying $name",
-                                    (2 + (copied * 18 / total)).toInt().coerceIn(2, 20)
-                                )
-                            )
+                            val percent = (2 + copied * 18 / total).toInt().coerceIn(2, 20)
+                            if (percent != lastPercent) {
+                                onProgress(OpenProgress("Copying $name", percent))
+                                lastPercent = percent
+                            }
                         }
                     }
                 }
@@ -95,11 +95,13 @@ object ApkOpener {
         val dexFiles = ArrayList<DexEntry>()
 
         ZipFile(apk).use { zip ->
-            val entries = zip.entries().toList()
-            val count = entries.size.coerceAtLeast(1)
+            val entries = zip.entries().asSequence()
+            val count = zip.size().coerceAtLeast(1)
+            val childrenByParent = HashMap<ApkNode, MutableMap<String, ApkNode>>()
+            val buffer = ByteArray(128 * 1024)
             entries.forEachIndexed { index, entry ->
                 val clean = sanitize(entry.name) ?: return@forEachIndexed
-                val node = insert(root, clean, entry)
+                val node = insert(root, clean, entry, childrenByParent)
                 if (!entry.isDirectory) {
                     val target = File(work, clean)
                     target.parentFile?.mkdirs()
@@ -107,7 +109,13 @@ object ApkOpener {
                         return@forEachIndexed // zip-slip guard
                     }
                     zip.getInputStream(entry).use { input ->
-                        FileOutputStream(target).use { out -> input.copyTo(out, 128 * 1024) }
+                        FileOutputStream(target).use { out ->
+                            var length = input.read(buffer)
+                            while (length != -1) {
+                                out.write(buffer, 0, length)
+                                length = input.read(buffer)
+                            }
+                        }
                     }
                     if (clean.substringAfterLast('/').lowercase().endsWith(".dex")) {
                         dexFiles.add(
@@ -165,7 +173,12 @@ object ApkOpener {
         onProgress(OpenProgress("Done", 100))
     }
 
-    private fun insert(root: ApkNode, path: String, entry: ZipEntry): ApkNode? {
+    private fun insert(
+        root: ApkNode,
+        path: String,
+        entry: ZipEntry,
+        childrenByParent: MutableMap<ApkNode, MutableMap<String, ApkNode>>
+    ): ApkNode? {
         val parts = path.split('/').filter { it.isNotEmpty() }
         if (parts.isEmpty()) return null
         var current = root
@@ -173,14 +186,13 @@ object ApkOpener {
             val isLast = i == parts.lastIndex
             val leafIsFile = isLast && !entry.isDirectory
             val name = parts[i]
-            var child = current.find(name)
-            if (child == null) {
-                child = ApkNode(
+            val siblings = childrenByParent.getOrPut(current) { HashMap() }
+            val child = siblings.getOrPut(name) {
+                ApkNode(
                     name = name,
                     path = parts.subList(0, i + 1).joinToString("/"),
                     isDirectory = !leafIsFile
-                )
-                current.add(child)
+                ).also(current::add)
             }
             if (leafIsFile) {
                 child.size = if (entry.size >= 0) entry.size else 0

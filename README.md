@@ -5,8 +5,6 @@ and read it as **Java** or as **smali** — plus the file tree, the decoded mani
 signatures and DEX statistics. Everything runs on the phone; the app declares no network
 permission at all.
 
-<!-- Add screenshots here before publishing: docs/shot-code.png, docs/shot-class.png, … -->
-
 ## The flow
 
 ```
@@ -35,6 +33,8 @@ APK  →  packages  →  classes  →  fields & methods  →  Java | smali
 - **Installed apps picker** — three tabs (**User / System / All**) with live counts, each
   row marked `system app` or `updated system app`, icons loaded lazily per visible row.
 - **Files** — the unpacked tree with breadcrumbs, per-entry size and compression ratio.
+  Search within the current folder by name, or include a slash to match an archive path.
+  Results are limited to the first 500 matches.
   Text and compiled-XML files are decoded and highlighted, images previewed with their
   pixel size, anything else shown as a hex dump. Tapping a `.dex` opens its class list.
 - **Info** — label, icon, package, version, min/target/compile SDK, debuggable flag,

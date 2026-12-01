@@ -17,8 +17,6 @@ class RowHolder(val binding: ItemRowBinding) : RecyclerView.ViewHolder(binding.r
 private fun inflateRow(parent: ViewGroup) =
     RowHolder(ItemRowBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
-// ------------------------------------------------------------------ recents
-
 class RecentsAdapter(
     private var items: List<RecentApk>,
     private val onClick: (RecentApk) -> Unit
@@ -45,8 +43,6 @@ class RecentsAdapter(
         )
     }
 }
-
-// ------------------------------------------------------------------ installed apps
 
 data class InstalledApp(
     val label: String,
@@ -103,14 +99,15 @@ class AppsAdapter(
     }
 }
 
-// ------------------------------------------------------------------ files
-
 class FilesAdapter(
     private var items: List<ApkNode>,
     private val onClick: (ApkNode) -> Unit
 ) : RecyclerView.Adapter<RowHolder>() {
 
-    fun submit(newItems: List<ApkNode>) {
+    private var showPaths = false
+
+    fun submit(newItems: List<ApkNode>, showPaths: Boolean = false) {
+        this.showPaths = showPaths
         items = newItems
         notifyDataSetChanged()
     }
@@ -126,6 +123,7 @@ class FilesAdapter(
         if (node.isDirectory) {
             holder.binding.bindRow(
                 title = node.name,
+                meta = if (showPaths) node.path else null,
                 subtitle = context.resources.getQuantityString(
                     R.plurals.folder_summary,
                     node.fileCount,
@@ -143,6 +141,7 @@ class FilesAdapter(
             } else ""
             holder.binding.bindRow(
                 title = node.name,
+                meta = if (showPaths) node.path else null,
                 subtitle = Formatters.bytes(node.size) + ratio,
                 badgeText = type.label,
                 badgeColorRes = type.colorRes,
@@ -151,8 +150,6 @@ class FilesAdapter(
         }
     }
 }
-
-// ------------------------------------------------------------------ permissions
 
 class PermissionsAdapter(
     private var items: List<Pair<String, String>>

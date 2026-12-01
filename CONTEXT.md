@@ -1,18 +1,9 @@
-# APK Inspector — full project context
+# APK Inspector development notes
 
-**Read this file first.** It is the complete handoff for the project: what the app is, how
-every part works, every decision already made, the traps that cost time, and what is left
-to do. With this file you can continue the work in a fresh conversation without re-reading
-the code.
-
-- **Project root:** `C:\Users\PROTECTT-118\AndroidStudioProjects\ApkInspector`
 - **Application id / namespace:** `ai.protectt.apkinspector`
 - **Current version:** `versionCode 2`, `versionName "1.1"`
 - **Language / UI:** Kotlin + XML views (no Compose), Material 3, ViewBinding
 - **minSdk 26 · targetSdk 35 · compileSdk 35 · AGP 8.9.1 · Gradle 8.13 · Kotlin 2.0.21 · JVM target 11**
-- **Status:** debug + release build clean with zero compiler warnings; 8 JVM unit tests pass.
-  The UI has **never been run on an emulator** by the assistant (none available on this
-  machine) — everything visual is verified by build + code review only.
 
 ---
 
@@ -111,26 +102,11 @@ packagingOptions { resources { pickFirsts += ['META-INF/services/jadx.api.plugin
 
 ---
 
-## 3. Branding policy (important)
+## 3. Interface terminology and credits
 
-The product must read as **our own work**. Rules to keep following:
-
-- **No engine or competitor names in anything a user sees**: no "jadx", "baksmali",
-  "dexlib2", "MT Manager", "apktool" in strings, About, errors, dialogs or the README
-  narrative. Say "the decompiler", "the disassembler", "the class indexer".
-- `util/Errors.kt` strips internal package prefixes (`jadx.`, `com.android.tools.smali.`,
-  `org.jf.`) out of any exception text before it reaches the UI, and maps
-  `NoClassDefFoundError` / `OutOfMemoryError` / `StackOverflowError` to plain sentences.
-  **Route every new user-visible error through `Errors.userMessage(t)`.**
-- "Smali" itself is kept — it is the name of the bytecode format (like "Java"), not a product.
-- **The one deliberate exception:** `About → Open source licences` lists the components and
-  their licences. Apache-2.0 and BSD-3-Clause require those notices to ship with the
-  binary; removing them would breach the licences. It is a normal dialog behind one row,
-  not front-page text. **Do not delete it.**
-- What genuinely cannot be hidden: the Gradle dependency coordinates in `app/build.gradle`,
-  the `import jadx.api.…` lines in `core/JavaDecompiler.kt`, and library class names inside
-  a stack trace if one ever escapes. Anyone reading the repo sees them; the *app* does not
-  show them.
+Use the feature names Java decompiler, smali disassembler and class index in the UI.
+Display component names and licence notices in **About → Open source licences**.
+Pass exceptions through `Errors.userMessage(t)` before displaying them.
 
 ---
 
@@ -171,7 +147,7 @@ a full load + decompile succeeds with that parser installed.
 
 ---
 
-## 5. Traps already hit — do not rediscover these
+## 5. Platform compatibility notes
 
 1. **Gradle cannot start in this sandbox** without
    `JAVA_TOOL_OPTIONS="-Djdk.net.unixdomain.tmpdir=C:/Temp"`. Java 17's selector pipe uses
@@ -227,28 +203,12 @@ Point them at another APK with `-Dsample.apk=/path/to/other.apk`.
 
 ## 7. Known gaps / next steps
 
-- **Never run on a device by the assistant.** Visual polish, scroll behaviour under the
-  collapsing app bar, and on-device decompiler performance still need a human pass.
+- Device testing should cover scrolling under the collapsing app bar and decompiler performance on large APKs.
 - **`resources.arsc` is not parsed**, so manifest resource references print as
   `@0x7f10002a`. Writing an ARSC parser would resolve them to real names and also give a
   resources browser.
 - **Release APK is unsigned.** Add a `signingConfigs` block + `bundleRelease` before Play.
-- No screenshots in the README yet (`docs/shot-*.png` placeholders).
 - Memory on very large APKs: decompiling loads the whole APK into the engine. `largeHeap`
   is on and failures are caught, but a streaming/lazy mode would be better.
 - Possible additions: string/constant search across a DEX, cross-references ("find usages"),
   bookmarks, a resources tab, dark-mode code themes, method-level diffing between two APKs.
-
----
-
-## 8. How to work on this in a new chat
-
-Say something like:
-
-> Read `CONTEXT.md` in `C:\Users\PROTECTT-118\AndroidStudioProjects\ApkInspector`, then
-> <task>.
-
-Conventions worth keeping: Kotlin + XML views, one `bindRow` for lists, all user-visible
-error text through `Errors`, no engine names in the UI, background work on
-`Dispatchers.IO` with a `StateFlow` for progress, and a unit test for anything that can be
-tested without a device.

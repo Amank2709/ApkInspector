@@ -34,6 +34,21 @@ class ApkNode(
 
     fun find(childName: String): ApkNode? = children.firstOrNull { it.name == childName }
 
+    fun descendants(): Sequence<ApkNode> = sequence {
+        val pending = ArrayDeque<Iterator<ApkNode>>()
+        pending.addLast(children.iterator())
+        while (pending.isNotEmpty()) {
+            val siblings = pending.last()
+            if (!siblings.hasNext()) {
+                pending.removeLast()
+                continue
+            }
+            val child = siblings.next()
+            if (child.children.isNotEmpty()) pending.addLast(child.children.iterator())
+            yield(child)
+        }
+    }
+
     /** Path of every ancestor, root first, used for the breadcrumb. */
     fun trail(): List<ApkNode> {
         val out = ArrayList<ApkNode>()
